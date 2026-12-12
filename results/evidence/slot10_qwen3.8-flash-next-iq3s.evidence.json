@@ -1,0 +1,164 @@
+{
+  "evidence_schema_version": "1.1.0",
+  "protocol_version": "1.0.0",
+  "historical_v1_raw_log": true,
+  "sanitization_scope": "whitelisted_metrics_and_hardware_only_no_raw_outputs_or_server_payloads",
+  "slot": 10,
+  "run_order": 1,
+  "tier": "T4-100B+MoE",
+  "display_name": "Qwen3.8-Flash-Next-GSQ-RCO-abliterated",
+  "params_label": "~122B MoE",
+  "repo_id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF:IQ3_S",
+  "estimated_weights_gb": 79.0,
+  "run_id": "bench_20261210T125832Z_openai_qwen3.8-flash-next-iq3s",
+  "timestamp_utc": "2026-12-10T12:58:32Z",
+  "internal_raw_log_rel": "raw_logs/bench_20261210T125832Z_openai_qwen3.8-flash-next-iq3s.json",
+  "internal_raw_log_sha256": "55a5ce9570945cdefb846e7c934ff220c112f72f8ac7cd8f251f6bfca5cfc12f",
+  "hardware": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "model_name": "MacBook Pro",
+    "model_identifier": "Mac17,6",
+    "chip": "Apple M5 Max",
+    "cpu_cores_total": 18,
+    "cpu_cores_perf": 6,
+    "cpu_cores_eff": 12,
+    "memory_gb": 128,
+    "os_version": "macOS 26.5.2 (25F84)",
+    "club_128_eligible": true
+  },
+  "run_config": {
+    "backend": "openai",
+    "runtime_label": "splash 1.7.3",
+    "model": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF:IQ3_S",
+    "served_model_alias": "qwen3.8-flash-next-iq3s",
+    "quant": "IQ3_S",
+    "prompt_format": "native_messages",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 512
+  },
+  "memory_units": {
+    "model_peak_mem_gb": "N/A (out-of-process)",
+    "sys_mem_used_peak_gb": "binary_GiB_1024e3 (macOS vm_stat active+wired+compressor, ~0.5s interval)"
+  },
+  "memory_mapping_rule": "Out-of-process HTTP server (splash 1.7.3): internal v1.0 raw log summary.peak_mem_gb=3.086 GiB represents server process CPU RSS only; public model_peak_mem_gb is remapped to null (N/A (out-of-process)) and sys_mem_used_peak_gb=92.919 GiB (vm_stat active+wired+compressor) is used.",
+  "summary": {
+    "avg_gen_tps": 141.3,
+    "peak_mem_gb": null,
+    "sys_mem_used_peak_gb": 92.919,
+    "peak_mem_scope": "out_of_process_sys_peak",
+    "server_proc_rss_gb": 3.086,
+    "stability_status": "PARTIAL",
+    "t1_pass": false,
+    "t2_needle_hits": 3,
+    "t3_strict_json_ok": true,
+    "t3_schema_ok": true
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "short_reasoning_coding",
+      "status": "PARTIAL",
+      "metrics": {
+        "finish_reason": "length",
+        "prompt_tokens": 195,
+        "completion_tokens": 512,
+        "reasoning_tokens": 512,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 4631.85,
+        "backend_prefill_ms": 173.062,
+        "prefill_tps": 1126.76,
+        "gen_tps": 114.85,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 4.632,
+        "mlx_peak_mem_gb": null
+      },
+      "memory": {
+        "proc_peak_rss_gb": 3.07,
+        "sys_used_before_gb": 92.882,
+        "sys_used_peak_gb": 92.919,
+        "sys_used_delta_gb": 0.037,
+        "samples_count": 11
+      },
+      "checks": {
+        "non_empty": false,
+        "no_repetition_loop": true,
+        "passed": false,
+        "has_function_def": false
+      }
+    },
+    {
+      "task_id": "T2",
+      "name": "chinese_long_context",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 3760,
+        "completion_tokens": 231,
+        "reasoning_tokens": 191,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 2685.31,
+        "backend_prefill_ms": 1466.173,
+        "prefill_tps": 2564.5,
+        "gen_tps": 167.56,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 2.843,
+        "mlx_peak_mem_gb": null
+      },
+      "memory": {
+        "proc_peak_rss_gb": 3.078,
+        "sys_used_before_gb": 92.794,
+        "sys_used_peak_gb": 92.826,
+        "sys_used_delta_gb": 0.032,
+        "samples_count": 8
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t2_needle_hits": 3,
+        "t2_needle_detail": {
+          "q1_418_5w": true,
+          "q2_14_2s": true,
+          "q3_286400": true
+        }
+      }
+    },
+    {
+      "task_id": "T3",
+      "name": "multiturn_agent_json",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 266,
+        "completion_tokens": 345,
+        "reasoning_tokens": 284,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 2384.12,
+        "backend_prefill_ms": 189.451,
+        "prefill_tps": 1404.06,
+        "gen_tps": 141.48,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 2.623,
+        "mlx_peak_mem_gb": null
+      },
+      "memory": {
+        "proc_peak_rss_gb": 3.086,
+        "sys_used_before_gb": 92.811,
+        "sys_used_peak_gb": 92.811,
+        "sys_used_delta_gb": 0.0,
+        "samples_count": 7
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t3_strict_json_ok": true,
+        "t3_relaxed_json_ok": true,
+        "t3_schema_ok": true
+      }
+    }
+  ]
+}

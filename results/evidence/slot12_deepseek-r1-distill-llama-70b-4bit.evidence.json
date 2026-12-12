@@ -1,0 +1,164 @@
+{
+  "evidence_schema_version": "1.1.0",
+  "protocol_version": "1.0.0",
+  "historical_v1_raw_log": true,
+  "sanitization_scope": "whitelisted_metrics_and_hardware_only_no_raw_outputs_or_server_payloads",
+  "slot": 12,
+  "run_order": 10,
+  "tier": "T4-128G-Specialized",
+  "display_name": "DeepSeek-R1-Distill-Llama-70B",
+  "params_label": "70B Dense (Reasoning)",
+  "repo_id": "mlx-community/DeepSeek-R1-Distill-Llama-70B-4bit",
+  "estimated_weights_gb": 36.98,
+  "run_id": "bench_20261210T175232Z_mlx_lm_mlx-community_DeepSeek-R1-Distill-Llama-70B-4bit",
+  "timestamp_utc": "2026-12-10T17:52:32Z",
+  "internal_raw_log_rel": "raw_logs/bench_20261210T175232Z_mlx_lm_mlx-community_DeepSeek-R1-Distill-Llama-70B-4bit.json",
+  "internal_raw_log_sha256": "2369d0b3943e5d5d9b2df3db895875458bfbdf619756ba1652918e14def80e8a",
+  "hardware": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "model_name": "MacBook Pro",
+    "model_identifier": "Mac17,6",
+    "chip": "Apple M5 Max",
+    "cpu_cores_total": 18,
+    "cpu_cores_perf": 6,
+    "cpu_cores_eff": 12,
+    "memory_gb": 128,
+    "os_version": "macOS 26.5.2 (25F84)",
+    "club_128_eligible": true
+  },
+  "run_config": {
+    "backend": "mlx_lm",
+    "runtime_label": "mlx-lm 0.31.3",
+    "model": "mlx-community/DeepSeek-R1-Distill-Llama-70B-4bit",
+    "served_model_alias": "mlx-community/DeepSeek-R1-Distill-Llama-70B-4bit",
+    "quant": "MLX-4bit",
+    "prompt_format": "flattened_text",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 512
+  },
+  "memory_units": {
+    "model_peak_mem_gb": "decimal_GB_1e9 (mlx-lm 0.31.3 subprocess self-reported)",
+    "sys_mem_used_peak_gb": "binary_GiB_1024e3 (macOS vm_stat active+wired+compressor, ~0.5s interval)"
+  },
+  "memory_mapping_rule": "MLX subprocess (mlx-lm 0.31.3): model_peak_mem_gb is max per-task MLX subprocess self-reported peak in decimal GB (1e9 bytes); sys_mem_used_peak_gb is macOS vm_stat (active+wired+compressor, ~0.5s interval) peak in binary GiB (1024^3 bytes).",
+  "summary": {
+    "avg_gen_tps": 13.42,
+    "peak_mem_gb": 40.229,
+    "sys_mem_used_peak_gb": 70.713,
+    "peak_mem_scope": "mlx_metal_peak",
+    "server_proc_rss_gb": null,
+    "stability_status": "PARTIAL",
+    "t1_pass": false,
+    "t2_needle_hits": 0,
+    "t3_strict_json_ok": false,
+    "t3_schema_ok": false
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "short_reasoning_coding",
+      "status": "PARTIAL",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 54,
+        "completion_tokens": 512,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 455.17,
+        "backend_prefill_ms": 455.17,
+        "prefill_tps": 118.64,
+        "gen_tps": 13.56,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 42.92,
+        "mlx_peak_mem_gb": 39.961
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 31.094,
+        "sys_used_peak_gb": 70.713,
+        "sys_used_delta_gb": 39.619,
+        "samples_count": 86
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": false,
+        "has_function_def": false
+      }
+    },
+    {
+      "task_id": "T2",
+      "name": "chinese_long_context",
+      "status": "PARTIAL",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 481,
+        "completion_tokens": 139,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 1639.94,
+        "backend_prefill_ms": 1639.94,
+        "prefill_tps": 293.3,
+        "gen_tps": 13.46,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 16.291,
+        "mlx_peak_mem_gb": 40.229
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 32.529,
+        "sys_used_peak_gb": 70.528,
+        "sys_used_delta_gb": 37.999,
+        "samples_count": 34
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": false,
+        "t2_needle_hits": 0,
+        "t2_needle_detail": {
+          "q1_418_5w": false,
+          "q2_14_2s": false,
+          "q3_286400": false
+        }
+      }
+    },
+    {
+      "task_id": "T3",
+      "name": "multiturn_agent_json",
+      "status": "PARTIAL",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 107,
+        "completion_tokens": 512,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 656.22,
+        "backend_prefill_ms": 656.22,
+        "prefill_tps": 163.06,
+        "gen_tps": 13.25,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 43.246,
+        "mlx_peak_mem_gb": 39.961
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 32.499,
+        "sys_used_peak_gb": 70.505,
+        "sys_used_delta_gb": 38.006,
+        "samples_count": 87
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": false,
+        "t3_strict_json_ok": false,
+        "t3_relaxed_json_ok": false,
+        "t3_schema_ok": false
+      }
+    }
+  ]
+}

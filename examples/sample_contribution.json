@@ -1,0 +1,155 @@
+{
+  "evidence_schema_version": "1.1.0",
+  "protocol_version": "1.1.0",
+  "mode": "benchmark",
+  "run_id": "bench_20261211T010000Z_a1b2c3_mlx_lm_mlx-community_Qwen3-30B-A3B-Instruct-2507-4bit",
+  "timestamp_utc": "2026-12-11T01:00:00Z",
+  "hardware": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "model_name": "Mac Studio",
+    "model_identifier": "Mac15,14",
+    "chip": "Apple M3 Ultra",
+    "cpu_cores_total": 32,
+    "cpu_cores_perf": 24,
+    "cpu_cores_eff": 8,
+    "memory_gb": 256,
+    "os_version": "macOS 15.4 (24E248)",
+    "club_128_eligible": true
+  },
+  "run_config": {
+    "backend": "mlx_lm",
+    "runtime_label": "mlx-lm 0.31.3",
+    "model": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+    "quant": "MLX-4bit",
+    "prompt_format": "flattened_text",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 512
+  },
+  "summary": {
+    "avg_gen_tps": 162.5,
+    "peak_mem_gb": 18.4,
+    "sys_mem_used_peak_gb": 54.2,
+    "peak_mem_scope": "mlx_metal_peak",
+    "server_proc_rss_gb": null,
+    "stability_status": "PASS",
+    "t1_pass": true,
+    "t2_needle_hits": 3,
+    "t3_strict_json_ok": true,
+    "t3_schema_ok": true
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "short_reasoning_coding",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "stream_complete": true,
+        "prompt_tokens": 188,
+        "completion_tokens": 340,
+        "token_count_estimated": false,
+        "ttft_ms": null,
+        "backend_prefill_ms": 210.5,
+        "prefill_tps": 893.11,
+        "timing_source": "backend_reported",
+        "gen_tps": 168.0,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 2.41,
+        "mlx_peak_mem_gb": 18.1
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 36.0,
+        "sys_used_peak_gb": 53.5,
+        "sys_used_delta_gb": 17.5,
+        "samples_count": 6
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "has_function_def": true,
+        "t1_ast_valid": true,
+        "t1_eval_mode": "ast_readonly_signature"
+      }
+    },
+    {
+      "task_id": "T2",
+      "name": "chinese_long_context",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "stream_complete": true,
+        "prompt_tokens": 3760,
+        "completion_tokens": 92,
+        "token_count_estimated": false,
+        "ttft_ms": null,
+        "backend_prefill_ms": 820.0,
+        "prefill_tps": 4585.37,
+        "timing_source": "backend_reported",
+        "gen_tps": 154.5,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 1.68,
+        "mlx_peak_mem_gb": 18.4
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 36.2,
+        "sys_used_peak_gb": 54.2,
+        "sys_used_delta_gb": 18.0,
+        "samples_count": 5
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t2_needle_hits": 3,
+        "t2_needle_detail": {
+          "q1_418_5w": true,
+          "q2_14_2s": true,
+          "q3_286400": true
+        },
+        "t2_eval_mode": "explicit_q_lines"
+      }
+    },
+    {
+      "task_id": "T3",
+      "name": "multiturn_agent_json",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "stream_complete": true,
+        "prompt_tokens": 274,
+        "completion_tokens": 76,
+        "token_count_estimated": false,
+        "ttft_ms": null,
+        "backend_prefill_ms": 115.2,
+        "prefill_tps": 2378.47,
+        "timing_source": "backend_reported",
+        "gen_tps": 165.0,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 0.91,
+        "mlx_peak_mem_gb": 18.2
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 36.1,
+        "sys_used_peak_gb": 53.8,
+        "sys_used_delta_gb": 17.7,
+        "samples_count": 3
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t3_strict_json_ok": true,
+        "t3_relaxed_json_ok": true,
+        "t3_schema_ok": true,
+        "t3_error_reason": null
+      }
+    }
+  ]
+}

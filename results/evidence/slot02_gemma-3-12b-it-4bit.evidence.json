@@ -1,0 +1,164 @@
+{
+  "evidence_schema_version": "1.1.0",
+  "protocol_version": "1.0.0",
+  "historical_v1_raw_log": true,
+  "sanitization_scope": "whitelisted_metrics_and_hardware_only_no_raw_outputs_or_server_payloads",
+  "slot": 2,
+  "run_order": 3,
+  "tier": "T1-Lightweight",
+  "display_name": "Gemma-3-12B-it",
+  "params_label": "12B Dense",
+  "repo_id": "mlx-community/gemma-3-12b-it-4bit",
+  "estimated_weights_gb": 7.51,
+  "run_id": "bench_20261210T160743Z_mlx_lm_mlx-community_gemma-3-12b-it-4bit",
+  "timestamp_utc": "2026-12-10T16:07:43Z",
+  "internal_raw_log_rel": "raw_logs/bench_20261210T160743Z_mlx_lm_mlx-community_gemma-3-12b-it-4bit.json",
+  "internal_raw_log_sha256": "9113de5bc9f6f94bd7d3face1ea85fc4dd29e9e2b1dab6f6b7dd23015f8c13ed",
+  "hardware": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "model_name": "MacBook Pro",
+    "model_identifier": "Mac17,6",
+    "chip": "Apple M5 Max",
+    "cpu_cores_total": 18,
+    "cpu_cores_perf": 6,
+    "cpu_cores_eff": 12,
+    "memory_gb": 128,
+    "os_version": "macOS 26.5.2 (25F84)",
+    "club_128_eligible": true
+  },
+  "run_config": {
+    "backend": "mlx_lm",
+    "runtime_label": "mlx-lm 0.31.3",
+    "model": "mlx-community/gemma-3-12b-it-4bit",
+    "served_model_alias": "mlx-community/gemma-3-12b-it-4bit",
+    "quant": "MLX-4bit",
+    "prompt_format": "flattened_text",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 512
+  },
+  "memory_units": {
+    "model_peak_mem_gb": "decimal_GB_1e9 (mlx-lm 0.31.3 subprocess self-reported)",
+    "sys_mem_used_peak_gb": "binary_GiB_1024e3 (macOS vm_stat active+wired+compressor, ~0.5s interval)"
+  },
+  "memory_mapping_rule": "MLX subprocess (mlx-lm 0.31.3): model_peak_mem_gb is max per-task MLX subprocess self-reported peak in decimal GB (1e9 bytes); sys_mem_used_peak_gb is macOS vm_stat (active+wired+compressor, ~0.5s interval) peak in binary GiB (1024^3 bytes).",
+  "summary": {
+    "avg_gen_tps": 66.63,
+    "peak_mem_gb": 9.111,
+    "sys_mem_used_peak_gb": 47.445,
+    "peak_mem_scope": "mlx_metal_peak",
+    "server_proc_rss_gb": null,
+    "stability_status": "PASS",
+    "t1_pass": true,
+    "t2_needle_hits": 3,
+    "t3_strict_json_ok": true,
+    "t3_schema_ok": true
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "short_reasoning_coding",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 180,
+        "completion_tokens": 512,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 679.16,
+        "backend_prefill_ms": 679.16,
+        "prefill_tps": 265.04,
+        "gen_tps": 66.95,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 13.348,
+        "mlx_peak_mem_gb": 7.654
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 37.705,
+        "sys_used_peak_gb": 45.498,
+        "sys_used_delta_gb": 7.793,
+        "samples_count": 29
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "has_function_def": true
+      }
+    },
+    {
+      "task_id": "T2",
+      "name": "chinese_long_context",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 4307,
+        "completion_tokens": 80,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 2510.88,
+        "backend_prefill_ms": 2510.88,
+        "prefill_tps": 1715.33,
+        "gen_tps": 64.04,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 6.984,
+        "mlx_peak_mem_gb": 9.111
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 37.568,
+        "sys_used_peak_gb": 47.445,
+        "sys_used_delta_gb": 9.877,
+        "samples_count": 16
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t2_needle_hits": 3,
+        "t2_needle_detail": {
+          "q1_418_5w": true,
+          "q2_14_2s": true,
+          "q3_286400": true
+        }
+      }
+    },
+    {
+      "task_id": "T3",
+      "name": "multiturn_agent_json",
+      "status": "PASS",
+      "metrics": {
+        "finish_reason": "stop",
+        "prompt_tokens": 244,
+        "completion_tokens": 49,
+        "reasoning_tokens": null,
+        "token_count_estimated": false,
+        "v1_legacy_ttft_ms": 176.57,
+        "backend_prefill_ms": 176.57,
+        "prefill_tps": 1381.89,
+        "gen_tps": 68.89,
+        "tps_source": "backend_timings",
+        "total_elapsed_s": 4.07,
+        "mlx_peak_mem_gb": 7.738
+      },
+      "memory": {
+        "proc_peak_rss_gb": null,
+        "sys_used_before_gb": 37.384,
+        "sys_used_peak_gb": 45.627,
+        "sys_used_delta_gb": 8.243,
+        "samples_count": 10
+      },
+      "checks": {
+        "non_empty": true,
+        "no_repetition_loop": true,
+        "passed": true,
+        "t3_strict_json_ok": true,
+        "t3_relaxed_json_ok": true,
+        "t3_schema_ok": true
+      }
+    }
+  ]
+}
