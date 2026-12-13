@@ -1,3 +1,13 @@
+<p align="left">
+  <a href="https://newdreamjim-bot.github.io/128club-brand-kit/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://newdreamjim-bot.github.io/128club-brand-kit/assets/128club-lockup-horizontal-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://newdreamjim-bot.github.io/128club-brand-kit/assets/128club-lockup-horizontal-light.svg" />
+      <img alt="128 Club" src="https://newdreamjim-bot.github.io/128club-brand-kit/assets/128club-lockup-horizontal-light.svg" width="320" />
+    </picture>
+  </a>
+</p>
+
 # 128club-bench
 
 **128 俱乐部真机验牌 × 本地大模型公开基准工具（Apple Silicon 128 GiB+ Unified Memory Benchmark）**
@@ -150,3 +160,7 @@ python3 -B verify_results.py --check-submission examples/sample_contribution.jso
    python3 -B verify_results.py --check-submission ./bench128_out/pilot_results.csv
    ```
 3. **CSV Column Mapping**: `bench128.py` outputs 28 per-run columns (`run_id`, `timestamp_utc`, `protocol_version`, hardware, `backend`, `runtime_label`, `model`, `quant`, task metrics, memory, `stability_status`, `raw_log_rel`, `raw_log_sha256`). Community leaderboard aggregation maps `model` -> `repo_id`, attaches `slot`/`run_order`/`tier`/`display_name`/`params_label`, groups by `protocol_version`, and records `evidence_rel` & `evidence_sha256` for the submitted evidence file in `results/evidence/`.
+
+## Brand Kit
+
+- Official 128 Club Brand Kit (SVG / PNG / Media Assets): <https://newdreamjim-bot.github.io/128club-brand-kit/>
